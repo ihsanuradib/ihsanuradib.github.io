@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f1628"/>
+      <stop offset="1" stop-color="#0a0e1a"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00d4aa"/>
+      <stop offset="1" stop-color="#1a9641"/>
+    </linearGradient>
+    <linearGradient id="canopy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2fbf71"/>
+      <stop offset="1" stop-color="#1a9641"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1a9641" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#1a9641" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="leafClip">
+      <path d="M170 66 C252 108 266 232 170 294 C74 232 88 108 170 66 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- background -->
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <g stroke="#1c2740" stroke-width="1">
+    <path d="M0 90 H640 M0 180 H640 M0 270 H640"/>
+    <path d="M160 0 V360 M320 0 V360 M480 0 V360"/>
+  </g>
+  <circle cx="170" cy="180" r="150" fill="url(#glow)"/>
+
+  <!-- ===== EMBLEM: leaf with peat cross-section ===== -->
+  <path d="M170 66 C252 108 266 232 170 294 C74 232 88 108 170 66 Z" fill="#131c35"/>
+
+  <g clip-path="url(#leafClip)">
+    <!-- canopy -->
+    <rect x="60" y="60" width="220" height="140" fill="url(#canopy)" opacity="0.9"/>
+    <!-- leaf veins -->
+    <g stroke="#0f5e2c" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M170 110 L134 92 M170 110 L206 92 M170 142 L122 118 M170 142 L218 118 M170 174 L114 148 M170 174 L226 148"/>
+    </g>
+    <!-- peat strata -->
+    <rect x="60" y="200" width="220" height="30" fill="#7a5530"/>
+    <rect x="60" y="230" width="220" height="30" fill="#5a3d22"/>
+    <rect x="60" y="260" width="220" height="40" fill="#3e2a17"/>
+    <g fill="#9c7448" opacity="0.6">
+      <circle cx="132" cy="214" r="2.5"/><circle cx="188" cy="220" r="2"/><circle cx="160" cy="245" r="2.5"/>
+      <circle cx="205" cy="250" r="2"/><circle cx="142" cy="272" r="2"/><circle cx="182" cy="280" r="2.5"/>
+    </g>
+    <!-- water table (rewetting) -->
+    <path d="M60 206 Q75 200 90 206 T120 206 T150 206 T180 206 T210 206 T240 206 T270 206 T300 206 T330 206"
+          fill="none" stroke="#4f8ef7" stroke-width="4" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="translate" values="0 0;-60 0" dur="4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- midrib -->
+  <path d="M170 84 V282" stroke="#0f5e2c" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- leaf outline -->
+  <path d="M170 66 C252 108 266 232 170 294 C74 232 88 108 170 66 Z"
+        fill="none" stroke="url(#ring)" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- CO2 badge -->
+  <circle cx="236" cy="100" r="26" fill="none" stroke="#00d4aa" stroke-width="2" opacity="0.6">
+    <animate attributeName="r" values="26;38;26" dur="2.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.6;0;0.6" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="236" cy="100" r="26" fill="#00d4aa" stroke="#0a0e1a" stroke-width="4"/>
+  <text x="233" y="107" text-anchor="middle" font-size="19" font-weight="800" fill="#0a0e1a">CO<tspan font-size="11" dy="4">2</tspan></text>
+
+  <!-- ===== WORDMARK ===== -->
+  <text x="290" y="160" font-size="46" font-weight="800" fill="#e8eaf0" letter-spacing="-1">Peat<tspan fill="#00d4aa">land</tspan></text>
+  <rect x="292" y="178" width="104" height="32" rx="4" fill="#1a9641"/>
+  <text x="344" y="201" text-anchor="middle" font-size="18" font-weight="800" fill="#0a0e1a" letter-spacing="3">CARBON</text>
+  <text x="410" y="200" font-size="15" font-weight="600" fill="#7a88b0" letter-spacing="1">PERSONAL PROJECT</text>
+
+  <path d="M292 232 H604" stroke="#1c2740" stroke-width="2"/>
+
+  <!-- land-cover legend -->
+  <g font-size="13" font-weight="600" fill="#9aa3b8">
+    <circle cx="300" cy="262" r="6" fill="#1a9641"/><text x="312" y="267">Swamp forest</text>
+    <circle cx="418" cy="262" r="6" fill="#4f8ef7"/><text x="430" y="267">Rewetting</text>
+    <circle cx="518" cy="262" r="6" fill="#f5a623"/><text x="530" y="267">Degraded</text>
+  </g>
+  <text x="292" y="306" font-size="13" font-weight="600" fill="#4f8ef7" letter-spacing="1.5">INDONESIA · TROPICAL PEAT · VERRA VCS</text>
+</svg>

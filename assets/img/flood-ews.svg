@@ -1,45 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Segoe UI, Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0f1628"/>
       <stop offset="1" stop-color="#0a0e1a"/>
     </linearGradient>
-    <linearGradient id="river" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#4f8ef7"/>
-      <stop offset="1" stop-color="#00d4aa"/>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00d4aa"/>
+      <stop offset="1" stop-color="#4f8ef7"/>
     </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f8ef7"/>
+      <stop offset="1" stop-color="#1d3f8a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00d4aa" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#00d4aa" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="pinClip">
+      <path d="M170 292 C140 250 92 214 92 165 A78 78 0 1 1 248 165 C248 214 200 250 170 292 Z"/>
+    </clipPath>
   </defs>
+
+  <!-- background -->
   <rect width="640" height="360" fill="url(#bg)"/>
-  <!-- subtle grid -->
   <g stroke="#1c2740" stroke-width="1">
     <path d="M0 90 H640 M0 180 H640 M0 270 H640"/>
     <path d="M160 0 V360 M320 0 V360 M480 0 V360"/>
   </g>
-  <!-- flood inundation polygon -->
-  <path d="M120 250 Q200 210 260 250 T420 245 Q500 235 540 270 L540 320 Q420 300 320 320 T120 305 Z"
-        fill="#4f8ef7" opacity="0.22"/>
-  <!-- river course -->
-  <path d="M70 70 Q180 120 220 180 T360 230 Q470 270 580 250"
-        fill="none" stroke="url(#river)" stroke-width="7" stroke-linecap="round" opacity="0.95"/>
-  <path d="M70 70 Q180 120 220 180 T360 230 Q470 270 580 250"
-        fill="none" stroke="#4f8ef7" stroke-width="16" stroke-linecap="round" opacity="0.12"/>
-  <!-- siaga station markers -->
-  <g>
-    <circle cx="150" cy="108" r="9" fill="#2ecc71" stroke="#0a0e1a" stroke-width="2"/>
-    <circle cx="245" cy="190" r="9" fill="#f7c948" stroke="#0a0e1a" stroke-width="2"/>
-    <circle cx="370" cy="232" r="11" fill="#ff4d4d" stroke="#0a0e1a" stroke-width="2">
-      <animate attributeName="r" values="11;15;11" dur="1.8s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="500" cy="258" r="9" fill="#f7c948" stroke="#0a0e1a" stroke-width="2"/>
+  <circle cx="170" cy="175" r="150" fill="url(#glow)"/>
+
+  <!-- ===== EMBLEM: map pin with rising water ===== -->
+  <path d="M170 292 C140 250 92 214 92 165 A78 78 0 1 1 248 165 C248 214 200 250 170 292 Z" fill="#131c35"/>
+
+  <g clip-path="url(#pinClip)">
+    <!-- water-level staff gauge -->
+    <rect x="196" y="100" width="10" height="34" fill="#ff4d4d"/>
+    <rect x="196" y="134" width="10" height="34" fill="#f7c948"/>
+    <rect x="196" y="168" width="10" height="90" fill="#2ecc71"/>
+    <g stroke="#0a0e1a" stroke-width="2">
+      <path d="M196 117 H202 M196 134 H206 M196 151 H202 M196 168 H206 M196 185 H202 M196 202 H206"/>
+    </g>
+
+    <!-- back wave -->
+    <path d="M20 182 Q35 172 50 182 T80 182 T110 182 T140 182 T170 182 T200 182 T230 182 T260 182 T290 182 T320 182 V320 H20 Z"
+          fill="#00d4aa" opacity="0.55">
+      <animateTransform attributeName="transform" type="translate" values="0 0;-60 0" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <!-- front wave -->
+    <path d="M20 196 Q35 186 50 196 T80 196 T110 196 T140 196 T170 196 T200 196 T230 196 T260 196 T290 196 T320 196 V320 H20 Z"
+          fill="url(#water)">
+      <animateTransform attributeName="transform" type="translate" values="-60 0;0 0" dur="3s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- rain -->
+    <g stroke="#7a88b0" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
+      <path d="M128 112 L122 128 M152 100 L146 116 M140 140 L134 156 M170 124 L164 140"/>
+    </g>
   </g>
-  <!-- title block -->
-  <text x="36" y="56" fill="#e8eaf0" font-size="30" font-weight="700">Flood Risk EWS</text>
-  <text x="38" y="80" fill="#00d4aa" font-size="15" font-weight="600" letter-spacing="1">INDONESIA · DAS BENGAWAN SOLO</text>
-  <!-- legend -->
-  <g font-size="12" fill="#9aa3b8">
-    <rect x="36" y="312" width="13" height="13" rx="2" fill="#2ecc71"/><text x="54" y="323">Aman</text>
-    <rect x="110" y="312" width="13" height="13" rx="2" fill="#f7c948"/><text x="128" y="323">Waspada</text>
-    <rect x="200" y="312" width="13" height="13" rx="2" fill="#ff4d4d"/><text x="218" y="323">Siaga</text>
+
+  <!-- pin outline -->
+  <path d="M170 292 C140 250 92 214 92 165 A78 78 0 1 1 248 165 C248 214 200 250 170 292 Z"
+        fill="none" stroke="url(#ring)" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- warning badge -->
+  <circle cx="238" cy="104" r="22" fill="none" stroke="#ff4d4d" stroke-width="2" opacity="0.6">
+    <animate attributeName="r" values="22;34;22" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="238" cy="104" r="22" fill="#ff4d4d" stroke="#0a0e1a" stroke-width="4"/>
+  <rect x="235" y="91" width="6" height="16" rx="3" fill="#0a0e1a"/>
+  <circle cx="238" cy="114" r="3.4" fill="#0a0e1a"/>
+
+  <!-- ===== WORDMARK ===== -->
+  <text x="290" y="160" font-size="54" font-weight="800" fill="#e8eaf0" letter-spacing="-1">Flood<tspan fill="#00d4aa">Risk</tspan></text>
+  <rect x="292" y="178" width="78" height="32" rx="4" fill="#4f8ef7"/>
+  <text x="331" y="201" text-anchor="middle" font-size="19" font-weight="800" fill="#0a0e1a" letter-spacing="3">EWS</text>
+  <text x="384" y="200" font-size="15" font-weight="600" fill="#7a88b0" letter-spacing="1">EARLY WARNING SYSTEM</text>
+
+  <path d="M292 232 H604" stroke="#1c2740" stroke-width="2"/>
+
+  <!-- status legend -->
+  <g font-size="13" font-weight="600" fill="#9aa3b8">
+    <circle cx="300" cy="262" r="6" fill="#2ecc71"/><text x="312" y="267">Aman</text>
+    <circle cx="372" cy="262" r="6" fill="#f7c948"/><text x="384" y="267">Waspada</text>
+    <circle cx="464" cy="262" r="6" fill="#ff4d4d"/><text x="476" y="267">Siaga</text>
   </g>
-  <text x="604" y="48" text-anchor="end" fill="#4f8ef7" font-size="13" font-weight="600">WebGIS · Leaflet · FastAPI</text>
+  <text x="292" y="306" font-size="13" font-weight="600" fill="#4f8ef7" letter-spacing="1.5">INDONESIA · DAS BENGAWAN SOLO</text>
 </svg>

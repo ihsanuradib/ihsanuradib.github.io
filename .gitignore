@@ -1,0 +1,5 @@
+# Helper/utility files for managing this portfolio - not part of the website
+connect-github.bat
+push-update.bat
+fix-and-push.bat
+PANDUAN-GIT.md
