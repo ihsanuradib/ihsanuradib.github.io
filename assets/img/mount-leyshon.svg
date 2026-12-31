@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f1628"/>
+      <stop offset="1" stop-color="#0a0e1a"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7c948"/>
+      <stop offset="1" stop-color="#d9622b"/>
+    </linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3f3a"/>
+      <stop offset="1" stop-color="#241f24"/>
+    </linearGradient>
+    <radialGradient id="ore" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#ffdf7a"/>
+      <stop offset="0.55" stop-color="#f2a33a"/>
+      <stop offset="1" stop-color="#c8492a"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f7c948" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#f7c948" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frameClip">
+      <circle cx="170" cy="178" r="96"/>
+    </clipPath>
+  </defs>
+
+  <!-- background -->
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <g stroke="#1c2740" stroke-width="1">
+    <path d="M0 90 H640 M0 180 H640 M0 270 H640"/>
+    <path d="M160 0 V360 M320 0 V360 M480 0 V360"/>
+  </g>
+  <circle cx="170" cy="178" r="150" fill="url(#glow)"/>
+
+  <!-- ===== EMBLEM: section through the pit, ore body and drillholes ===== -->
+  <circle cx="170" cy="178" r="96" fill="#131c35"/>
+  <g clip-path="url(#frameClip)">
+    <path d="M70 142 L112 138 L126 156 L138 156 L150 172 L186 172 L198 156 L210 156 L224 138 L270 144 V280 H70 Z" fill="url(#rock)"/>
+    <g fill="none" stroke="#5d504a" stroke-width="2" opacity="0.7">
+      <path d="M70 200 C110 190 230 214 270 198 M70 232 C120 222 220 246 270 230"/>
+    </g>
+    <path d="M132 190 C146 176 196 178 208 196 C220 216 204 250 176 256 C146 260 118 232 132 190 Z" fill="url(#ore)" opacity="0.92"/>
+    <path d="M152 206 C162 194 188 196 194 210 C200 226 186 240 172 240 C156 240 144 222 152 206 Z" fill="#fff0b8" opacity="0.75"/>
+    <path d="M70 142 L112 138 L126 156 L138 156 L150 172 L186 172 L198 156 L210 156 L224 138 L270 144" fill="none" stroke="#e8c98a" stroke-width="3.5" stroke-linejoin="round"/>
+    <g stroke="#e8eaf0" stroke-width="2.5" stroke-linecap="round">
+      <path d="M96 128 L160 246 M108 126 L190 232 M240 128 L176 250 M228 126 L150 226"/>
+    </g>
+  </g>
+  <circle cx="170" cy="178" r="96" fill="none" stroke="url(#ring)" stroke-width="5"/>
+
+  <!-- drill rig -->
+  <g stroke="#e8eaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M90 134 L102 98 L114 134 M95 120 H109"/>
+  </g>
+
+  <!-- target badge -->
+  <circle cx="246" cy="236" r="24" fill="#f7c948" stroke="#0a0e1a" stroke-width="4"/>
+  <circle cx="246" cy="236" r="10" fill="none" stroke="#0a0e1a" stroke-width="3.5"/>
+  <path d="M246 220 V228 M246 244 V252 M230 236 H238 M254 236 H262" stroke="#0a0e1a" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- ===== WORDMARK ===== -->
+  <text x="290" y="160" font-size="38" font-weight="800" fill="#e8eaf0" letter-spacing="-1">Mount<tspan fill="#f7c948">Leyshon</tspan></text>
+  <rect x="292" y="178" width="64" height="32" rx="4" fill="#f7c948"/>
+  <text x="324" y="201" text-anchor="middle" font-size="19" font-weight="800" fill="#0a0e1a" letter-spacing="3">GIS</text>
+  <text x="370" y="200" font-size="15" font-weight="600" fill="#7a88b0" letter-spacing="1">GOLD EXPLORATION</text>
+
+  <path d="M292 232 H604" stroke="#1c2740" stroke-width="2"/>
+
+  <!-- legend -->
+  <g font-size="13" font-weight="600" fill="#9aa3b8">
+    <circle cx="300" cy="262" r="6" fill="#f2a33a"/><text x="312" y="267">Gold shell</text>
+    <circle cx="398" cy="262" r="6" fill="#e8eaf0"/><text x="410" y="267">Drillholes</text>
+    <circle cx="498" cy="262" r="6" fill="#f7c948"/><text x="510" y="267">Targets</text>
+  </g>
+  <text x="292" y="306" font-size="13" font-weight="600" fill="#f7c948" letter-spacing="1.5">QUEENSLAND · OPEN DATA · 3D MODEL</text>
+</svg>
